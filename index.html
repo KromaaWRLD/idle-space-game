@@ -14,6 +14,7 @@
     <header>
       <h1>IDLE SPACE EMPIRE</h1>
       <div id="offline-msg" class="hidden"></div>
+      <div id="prestige-msg" class="hidden"></div>
     </header>
 
     <main>
@@ -41,6 +42,11 @@
           <div class="value" id="minerals">0</div>
           <div class="rate" id="minerals-rate">+0 /s</div>
         </div>
+        <div class="resource-card stardust">
+          <div class="label">STARDUST</div>
+          <div class="value" id="stardust">0</div>
+          <div class="rate" id="prestige-mult">×1.00 mult</div>
+        </div>
       </section>
 
       <section id="panels">
@@ -54,20 +60,33 @@
           <div id="ships-list"></div>
         </div>
 
+        <div class="panel prestige-panel">
+          <h2>Prestige</h2>
+          <div id="prestige-info">
+            <div>Ascensions: <span id="prestige-count">0</span></div>
+            <div>Next Stardust: <span id="next-stardust">0</span></div>
+            <div class="hint">Reach 5,000 total credits this run to ascend.</div>
+          </div>
+          <button id="prestige-btn" class="prestige-btn" disabled>Ascend to the Stars</button>
+          <h3 class="subhead">Permanent Upgrades</h3>
+          <div id="prestige-upgrades-list"></div>
+        </div>
+
         <div class="panel">
           <h2>Stats</h2>
           <div id="stats">
             <div>Play time: <span id="play-time">0s</span></div>
-            <div>Total credits earned: <span id="total-credits">0</span></div>
+            <div>Total credits (run): <span id="total-credits">0</span></div>
+            <div>Lifetime earned (all time): <span id="lifetime-credits">0</span></div>
             <div>Drones owned: <span id="drone-count">0</span></div>
           </div>
-          <button id="reset-btn" class="danger">Reset Progress</button>
+          <button id="reset-btn" class="danger">Hard Reset (wipe prestige too)</button>
         </div>
       </section>
     </main>
 
     <footer>
-      <small>Progress auto-saves · Offline progress enabled</small>
+      <small>Progress auto-saves · Offline progress enabled · Prestige keeps permanent bonuses</small>
     </footer>
   </div>
 
