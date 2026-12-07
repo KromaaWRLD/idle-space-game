@@ -1,46 +1,25 @@
 # Idle Space Empire
 
-A 2D idle / incremental space game. Collect resources, upgrade your fleet, ascend for permanent power, and keep progressing even while you're offline.
+A simple 2D idle space game. Collect resources, buy upgrades, ascend for permanent power.
 
 ## Play
 
-Open `index.html` in a browser (or host the folder anywhere).
+Open `index.html` in a browser.
 
 ```bash
-# Optional local server
 npx serve .
 ```
 
-## Features
+## How it works
 
-- **Resource generation** – Credits, Energy, and Minerals tick in real time
-- **Offline progress** – Time offline is calculated when you return (up to 24h)
-- **Upgrades & Fleet** – Mining lasers, solar arrays, drones, freighters, explorer probes
-- **Prestige / Ascension** – Reset the run for **Stardust**, a permanent currency
-- **Permanent upgrades** – Spend Stardust on production mult, starting boost, offline efficiency, and cost reduction
-- **2D canvas** – Starfield + mothership (gains a gold glow after your first ascent)
-- **Save system** – Auto-saves to `localStorage` (migrates old v1 saves)
+1. **Earn** credits, energy, and minerals over time
+2. **Buy** upgrades and ships to earn faster
+3. **Ascend** at 5,000 credits → gain **Stardust**
+4. Each Stardust = **+5% production forever**
+5. Run resets; Stardust stays
 
-## Prestige guide
-
-1. Earn **5,000+ total credits** in a single run.
-2. Hit **Ascend to the Stars** to convert progress into **Stardust**.
-3. Run progress (credits, upgrades, ships) resets; Stardust and permanent upgrades stay.
-4. Spend Stardust on:
-   - **Cosmic Amplifier** – +10% all production per level
-   - **Emergency Cache** – +50 starting credits per level after ascend
-   - **Time Dilation** – +5% offline efficiency per level
-   - **Bulk Contracts** – −2% shop costs per level (floors at 50%)
-
-Stardust gain scales with √(total credits this run), so longer runs still reward more.
-
-## Planned
-
-- Research tree
-- Multiple star systems / sectors
-- Random events & encounters
-- Sound & richer particles
+That's it. Offline progress is calculated when you return.
 
 ---
 
-Made for fun. Feel free to fork and expand!
+https://github.com/KromaaWRLD/idle-space-game
