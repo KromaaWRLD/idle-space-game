@@ -4,6 +4,7 @@
   --border: #1e1e3a;
   --accent: #00d4ff;
   --accent2: #7b5cff;
+  --stardust: #ffd700;
   --text: #e0e6ff;
   --muted: #7a82a8;
   --success: #3dff9a;
@@ -26,7 +27,7 @@ body {
 }
 
 #app {
-  max-width: 960px;
+  max-width: 980px;
   margin: 0 auto;
   padding: 1.5rem 1rem 3rem;
 }
@@ -48,17 +49,28 @@ h1 {
   text-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
 }
 
-#offline-msg {
+#offline-msg,
+#prestige-msg {
   margin-top: 0.75rem;
   padding: 0.6rem 1rem;
-  background: rgba(0, 212, 255, 0.12);
-  border: 1px solid var(--accent);
   border-radius: 6px;
-  color: var(--accent);
   font-size: 0.9rem;
 }
 
-#offline-msg.hidden {
+#offline-msg {
+  background: rgba(0, 212, 255, 0.12);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+#prestige-msg {
+  background: rgba(255, 215, 0, 0.12);
+  border: 1px solid var(--stardust);
+  color: var(--stardust);
+}
+
+#offline-msg.hidden,
+#prestige-msg.hidden {
   display: none;
 }
 
@@ -95,7 +107,7 @@ h1 {
 
 #resources {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 0.8rem;
   margin-bottom: 1.5rem;
 }
@@ -108,6 +120,19 @@ h1 {
   text-align: center;
 }
 
+.resource-card.stardust {
+  border-color: rgba(255, 215, 0, 0.35);
+  background: linear-gradient(160deg, #1a1608 0%, #12122a 100%);
+}
+
+.resource-card.stardust .value {
+  color: var(--stardust);
+}
+
+.resource-card.stardust .rate {
+  color: #e8c84a;
+}
+
 .resource-card .label {
   font-size: 0.7rem;
   letter-spacing: 0.12em;
@@ -117,7 +142,7 @@ h1 {
 
 .resource-card .value {
   font-family: 'Orbitron', sans-serif;
-  font-size: 1.35rem;
+  font-size: 1.25rem;
   font-weight: 600;
   color: var(--text);
 }
@@ -151,6 +176,64 @@ h1 {
   border-bottom: 1px solid var(--border);
 }
 
+.prestige-panel h2 {
+  color: var(--stardust);
+}
+
+.subhead {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 1rem 0 0.6rem;
+}
+
+#prestige-info {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.8rem;
+}
+
+#prestige-info div {
+  margin-bottom: 0.3rem;
+}
+
+#prestige-info span {
+  color: var(--text);
+}
+
+#prestige-info .hint {
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 0.4rem;
+  opacity: 0.85;
+}
+
+.prestige-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #3a2e00, #1a1608);
+  border: 1px solid var(--stardust);
+  color: var(--stardust);
+  padding: 0.7rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  transition: all 0.15s ease;
+  margin-bottom: 0.4rem;
+}
+
+.prestige-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #5a4500, #2a2208);
+  box-shadow: 0 0 18px rgba(255, 215, 0, 0.25);
+}
+
+.prestige-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .buy-btn {
   width: 100%;
   display: flex;
@@ -174,6 +257,11 @@ h1 {
   box-shadow: 0 0 12px rgba(0, 212, 255, 0.15);
 }
 
+.buy-btn.prestige-up:hover:not(:disabled) {
+  border-color: var(--stardust);
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.2);
+}
+
 .buy-btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
@@ -182,6 +270,10 @@ h1 {
 .buy-btn .cost {
   color: var(--accent2);
   font-size: 0.8rem;
+}
+
+.buy-btn.prestige-up .cost {
+  color: var(--stardust);
 }
 
 .buy-btn .owned {
@@ -228,7 +320,13 @@ footer {
   font-size: 0.75rem;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 720px) {
+  #resources {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
   #resources {
     grid-template-columns: 1fr;
   }
