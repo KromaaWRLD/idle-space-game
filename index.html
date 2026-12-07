@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Idle Space Empire</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>IDLE SPACE EMPIRE</h1>
+      <div id="offline-msg" class="hidden"></div>
+    </header>
+
+    <main>
+      <section id="canvas-section">
+        <canvas id="game-canvas" width="640" height="360"></canvas>
+        <div id="ship-status">
+          <span id="ship-name">Mothership Aurora</span>
+          <span id="location">Sector Alpha-7</span>
+        </div>
+      </section>
+
+      <section id="resources">
+        <div class="resource-card">
+          <div class="label">CREDITS</div>
+          <div class="value" id="credits">0</div>
+          <div class="rate" id="credits-rate">+0 /s</div>
+        </div>
+        <div class="resource-card">
+          <div class="label">ENERGY</div>
+          <div class="value" id="energy">0</div>
+          <div class="rate" id="energy-rate">+0 /s</div>
+        </div>
+        <div class="resource-card">
+          <div class="label">MINERALS</div>
+          <div class="value" id="minerals">0</div>
+          <div class="rate" id="minerals-rate">+0 /s</div>
+        </div>
+      </section>
+
+      <section id="panels">
+        <div class="panel">
+          <h2>Upgrades</h2>
+          <div id="upgrades-list"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Fleet</h2>
+          <div id="ships-list"></div>
+        </div>
+
+        <div class="panel">
+          <h2>Stats</h2>
+          <div id="stats">
+            <div>Play time: <span id="play-time">0s</span></div>
+            <div>Total credits earned: <span id="total-credits">0</span></div>
+            <div>Drones owned: <span id="drone-count">0</span></div>
+          </div>
+          <button id="reset-btn" class="danger">Reset Progress</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <small>Progress auto-saves · Offline progress enabled</small>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
