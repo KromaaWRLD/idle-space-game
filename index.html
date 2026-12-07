@@ -45,7 +45,7 @@
         <div class="resource-card stardust">
           <div class="label">STARDUST</div>
           <div class="value" id="stardust">0</div>
-          <div class="rate" id="prestige-mult">×1.00 mult</div>
+          <div class="rate" id="prestige-mult">×1.00</div>
         </div>
       </section>
 
@@ -64,29 +64,26 @@
           <h2>Prestige</h2>
           <div id="prestige-info">
             <div>Ascensions: <span id="prestige-count">0</span></div>
-            <div>Next Stardust: <span id="next-stardust">0</span></div>
-            <div class="hint">Reach 5,000 total credits this run to ascend.</div>
+            <div>You'll gain: <span id="next-stardust">0</span> Stardust</div>
+            <div class="hint">Need 5,000 credits this run. Each Stardust = +5% production forever.</div>
           </div>
-          <button id="prestige-btn" class="prestige-btn" disabled>Ascend to the Stars</button>
-          <h3 class="subhead">Permanent Upgrades</h3>
-          <div id="prestige-upgrades-list"></div>
+          <button id="prestige-btn" class="prestige-btn" disabled>Ascend</button>
         </div>
 
         <div class="panel">
           <h2>Stats</h2>
           <div id="stats">
             <div>Play time: <span id="play-time">0s</span></div>
-            <div>Total credits (run): <span id="total-credits">0</span></div>
-            <div>Lifetime earned (all time): <span id="lifetime-credits">0</span></div>
-            <div>Drones owned: <span id="drone-count">0</span></div>
+            <div>Credits this run: <span id="total-credits">0</span></div>
+            <div>Drones: <span id="drone-count">0</span></div>
           </div>
-          <button id="reset-btn" class="danger">Hard Reset (wipe prestige too)</button>
+          <button id="reset-btn" class="danger">Hard Reset</button>
         </div>
       </section>
     </main>
 
     <footer>
-      <small>Progress auto-saves · Offline progress enabled · Prestige keeps permanent bonuses</small>
+      <small>Auto-saves · Offline progress · Ascend keeps Stardust</small>
     </footer>
   </div>
 
